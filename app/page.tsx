@@ -8,6 +8,7 @@ export default function Home() {
   const controls = useAnimation()
   const targetRef = useRef<HTMLDivElement>(null)
   const [started, setStarted] = useState(false)
+  const [scored, setScored] = useState(false)
   const router = useRouter()
 
   useEffect(() => {
@@ -33,7 +34,7 @@ export default function Home() {
         ],
         rotateZ: 360,
         transition: {
-          duration: 3.2,
+          duration: 2,
           ease: "easeInOut"
         }
       })
@@ -49,18 +50,23 @@ export default function Home() {
           rect.top + rect.height / 2 - vh
 
         await controls.start({
-          x: targetX,
-          y: targetY,
-          scale: 0.9,
-          transition: {
-            duration: 0.9,
-            ease: "easeOut"
-          }
-        })
+            x: targetX,
+            y: targetY,
+            scale: 0.9,
+            transition: {
+              duration: 0.5,
+              ease: "easeOut"
+            }
+          })
 
-        setTimeout(() => {
-          router.push("/second")
-        }, 100)
+          // 🔥 trigger goal effect
+          setScored(true)
+          if ("vibrate" in navigator) {
+              navigator.vibrate([80, 30, 120])
+            }
+          setTimeout(() => {
+            router.push("/second")
+          }, 200)
       }
     }
 
@@ -74,20 +80,87 @@ export default function Home() {
     ">
 
       {/* START TARGET */}
-      <div
-        ref={targetRef}
-        className="
-          absolute top-12 left-1/2 -translate-x-1/2
-          px-16 py-6
-          text-4xl sm:text-7xl font-mono tracking-widest
-          text-[#e5e7eb]
-          border border-[#cfd3d6]/40
-          shadow-[0_0_40px_rgba(229,231,235,0.25)]
-          backdrop-blur-md
-        "
-      >
-        START
-      </div>
+<div
+  ref={targetRef}
+  className="absolute top-16 left-1/2 -translate-x-1/2"
+  style={{ perspective: "900px" }}
+>
+  <div className="relative bottom-10 w-[150] sm:w-[300] h-[80] sm:h-[120]">
+
+    {/* NET */}
+    <div
+      className="absolute inset-0 transition-all duration-300"
+      style={{
+        transform: "rotateX(65deg) translateZ(-40px)",
+        transformOrigin: "top",
+        backgroundImage: `
+          linear-gradient(${scored ? "rgba(255,115,0,0.7)" : "rgba(255,255,255,0.25)"} 1px, transparent 1px),
+          linear-gradient(90deg, ${scored ? "rgba(255,115,0,0.7)" : "rgba(255,255,255,0.25)"} 1px, transparent 1px)
+        `,
+        backgroundSize: "18px 18px",
+        boxShadow: scored
+          ? "0 0 40px rgba(255,115,0,0.6)"
+          : "none"
+      }}
+    />
+
+    {/* LEFT POST */}
+    <div
+      className="absolute left-0 top-0 h-full w-[0.5] transition-all duration-300"
+      style={{
+        background: scored ? "#ff7300" : "rgba(255,255,255,0.8)",
+        boxShadow: scored ? "0 0 12px #ff7300" : "none"
+      }}
+    />
+
+    {/* RIGHT POST */}
+    <div
+      className="absolute right-0 top-0 h-full w-[0.5] transition-all duration-300"
+      style={{
+        background: scored ? "#ff7300" : "rgba(255,255,255,0.8)",
+        boxShadow: scored ? "0 0 12px #ff7300" : "none"
+      }}
+    />
+
+    {/* CROSSBAR */}
+    <div
+      className="absolute top-0 left-0 w-full h-[0.5] transition-all duration-300"
+      style={{
+        background: scored ? "#ff7300" : "rgba(255,255,255,0.8)",
+        boxShadow: scored ? "0 0 12px #ff7300" : "none"
+      }}
+    />
+
+    {/* DEPTH BARS */}
+    <div
+      className="absolute left-0 top-0 h-full w-[0.5]"
+      style={{
+        transform: "translateZ(-40px)",
+        background: scored ? "rgba(255,115,0,0.5)" : "rgba(255,255,255,0.4)"
+      }}
+    />
+    <div
+      className="absolute right-0 top-0 h-full w-[0.5]"
+      style={{
+        transform: "translateZ(-40px)",
+        background: scored ? "rgba(255,115,0,0.5)" : "rgba(255,255,255,0.4)"
+      }}
+    />
+
+    {/* TEXT */}
+    <div
+      className="absolute inset-0 flex items-center justify-center
+      text-3xl sm:text-6xl font-mono tracking-widest transition-all duration-300"
+      style={{
+        color: scored ? "#ff7300" : "white",
+        textShadow: scored ? "0 0 12px #ff7300" : "none"
+      }}
+    >
+      START
+    </div>
+
+  </div>
+</div>
 
       {/* CENTERED INSTRUCTION */}
       {!started && (

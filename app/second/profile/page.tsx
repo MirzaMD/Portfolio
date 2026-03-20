@@ -92,8 +92,8 @@ export default function Profile() {
             leading-relaxed
           ">
             Hi, I'm Mirza — a student deeply fascinated by software engineering,
-            with a strong inclination towards full-stack development and
-            machine learning systems.
+            with a strong inclination towards Artificial Intelligence and Machine Learning,
+            I also am well-versed with Full-stack development.
           </p>
 
           {/* LINKS */}
@@ -181,15 +181,20 @@ export default function Profile() {
           font-mono text-sm cursor-crosshair
         ">
           {[
+            "Python",
+            "Javascript",
+            "TypeScript",
+            "Java / C++",
             "Next.js / React",
             "Node.js / Express",
             "MongoDB / SQL / Postgresql",
             "FastAPI",
             "Docker",
-            "TypeScript",
-            "Java / C++",
-            "PyTorch",
             "Cloud Deployment",
+            "Cloudinary",
+            "Scikit-learn",
+            "PyTorch",
+            "Flower (FLWR)"
           ].map(skill => (
             <motion.div
               key={skill}
@@ -237,7 +242,7 @@ export default function Profile() {
         </a>
       </motion.section>
 
-       {/* LEETCODE */}
+       {/* Linkedin */}
       <motion.section
         variants={fadeUp}
         className="max-w-4xl mx-auto mt-24"
@@ -256,7 +261,7 @@ export default function Profile() {
         </p>
 
         <a
-          href="https://www.linkedin.com/in/mirza-hussain-091358344/"
+          href="https://www.linkedin.com/in/mirza-hussain-/"
           target="_blank"
           className="
             inline-flex items-center gap-3
@@ -267,11 +272,124 @@ export default function Profile() {
             font-mono tracking-wider
           "
         >
-          <SiLeetcode />
+          <FaLinkedin />
           VIEW PROFILE
         </a>
       </motion.section>
+    {/* CERTIFICATES */}
+<motion.section
+  variants={fadeUp}
+  className="max-w-4xl mx-auto mt-24"
+>
+  <h2 className="
+    text-xl font-mono
+    tracking-[0.25em]
+    mb-8
+  ">
+    CERTIFICATES
+  </h2>
 
+  <div className="flex flex-col gap-6">
+
+    {[
+  {
+    title: "Machine Learning",
+    issuer: "Coursera / Andrew Ng",
+    date: "2025",
+    file: "/certificates/Machine_Learning_certificate.pdf",
+    description:
+      "Comprehensive coverage of supervised and unsupervised learning, model evaluation, and ML system design."
+  },
+  {
+    title: "Software Engineer",
+    issuer: "HackerRank",
+    date: "2024",
+    file: "/certificates/software_engineer.pdf",
+    description:
+      "Assesses overall software engineering skills, including problem solving, system design basics, and coding ability."
+  },
+  {
+    title: "SQL (Advanced)",
+    issuer: "HackerRank",
+    date: "2024",
+    file: "/certificates/sql_advanced.pdf",
+    description:
+      "Focuses on complex queries, joins, aggregations, and database problem-solving techniques."
+  },
+  {
+    title: "Node.js (Intermediate)",
+    issuer: "HackerRank",
+    date: "2024",
+    file: "/certificates/nodejs_intermediate.pdf",
+    description:
+      "Covers backend development concepts including APIs, asynchronous programming, and server-side logic."
+  },
+  {
+    title: "Python (Basic)",
+    issuer: "HackerRank",
+    date: "2023",
+    file: "/certificates/python_basic.pdf",
+    description:
+      "Validates foundational Python knowledge including syntax, data structures, and basic problem solving."
+  },
+  {
+    title: "Problem Solving (Basic)",
+    issuer: "HackerRank",
+    date: "2023",
+    file: "/certificates/problem_solving_basic.pdf",
+    description:
+      "Covers fundamental problem-solving skills, including basic algorithms, loops, and logical reasoning."
+  },
+]
+     // ensure chronological order
+      .map((cert) => (
+        <motion.div
+          key={cert.title}
+          whileHover={{ y: -4 }}
+          className="
+            border border-[#cfd3d6]/20
+            rounded-xl
+            p-5
+            hover:border-[#cfd3d6]/40
+            transition
+          "
+        >
+          <div className="flex justify-between items-start gap-4">
+            <div>
+              <h3 className="font-mono text-lg tracking-wide">
+                {cert.title}
+              </h3>
+              <p className="text-sm text-[#cfd3d6]/60 mt-1">
+                {cert.issuer} • {cert.date}
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-4 text-sm text-[#cfd3d6]/80 leading-relaxed">
+            {cert.description}
+          </p>
+
+          <div className="flex gap-4 mt-5 text-sm font-mono">
+            <a
+              href={cert.file}
+              target="_blank"
+              className="hover:text-white transition"
+            >
+              VIEW
+            </a>
+
+            <a
+              href={cert.file}
+              download
+              className="hover:text-white transition"
+            >
+              DOWNLOAD
+            </a>
+          </div>
+        </motion.div>
+      ))}
+  </div>
+</motion.section>
     </motion.div>
   )
 }
