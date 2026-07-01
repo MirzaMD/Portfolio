@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------
+   DESIGN TOKENS
+   Palette is built around the RAG pipeline itself:
+   amber = query / signal in,  cyan = retrieval / signal out.
+--------------------------------------------------- */
+:root[data-theme="dark"] {
+  --bg: #0a0c10;
+  --bg-elevated: #10131a;
+  --surface: #12151d;
+  --surface-hover: #171b25;
+  --ink: #e7e9ee;
+  --muted: #8891a1;
+  --line: rgba(231, 233, 238, 0.09);
+  --line-strong: rgba(231, 233, 238, 0.18);
+  --amber: #ff9d4d;
+  --amber-soft: rgba(255, 157, 77, 0.14);
+  --cyan: #6fe3ff;
+  --cyan-soft: rgba(111, 227, 255, 0.14);
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="light"] {
+  --bg: #f5f3ee;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-hover: #f0ede6;
+  --ink: #1b1d21;
+  --muted: #656b78;
+  --line: rgba(27, 29, 33, 0.09);
+  --line-strong: rgba(27, 29, 33, 0.16);
+  --amber: #d9711a;
+  --cyan: #0e8fae;
+  --amber-soft: rgba(217, 113, 26, 0.1);
+  --cyan-soft: rgba(14, 143, 174, 0.1);
+  --shadow: 0 20px 60px rgba(27, 29, 33, 0.08);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-amber: var(--amber);
+  --color-cyan: var(--cyan);
+  --font-display: var(--font-space-grotesk);
+  --font-body: var(--font-inter);
+  --font-data: var(--font-ibm-plex-mono);
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), sans-serif;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background: var(--amber);
+  color: #0a0c10;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 8px;
+}
+
+.font-display {
+  font-family: var(--font-display), sans-serif;
+}
+.font-data {
+  font-family: var(--font-data), monospace;
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.surface {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.surface:hover {
+  background: var(--surface-hover);
+}
+
+.eyebrow {
+  font-family: var(--font-data), monospace;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.glow-amber {
+  box-shadow: 0 0 40px var(--amber-soft);
+}
+.glow-cyan {
+  box-shadow: 0 0 40px var(--cyan-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

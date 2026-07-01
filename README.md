@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mirza Hussain — Portfolio v3
 
-## Getting Started
+A from-scratch rebuild: Three.js hero (a RAG-style vector-space graph — the
+"MH" node radiates out to project nodes the same way a retriever pulls
+context around a query), a sun-aware dark/light theme, live LeetCode stats,
+and a project list pulled directly from the resume.
 
-First, run the development server:
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000. `npm run build` produces the production
+build (Turbopack).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> Note: `next/font/google` fetches Space Grotesk, Inter, and IBM Plex Mono
+> at build time, so the machine you build on needs normal internet access
+> to fonts.googleapis.com. That was the only thing blocked inside this
+> sandboxed environment; everything else (types, build, routes) is verified
+> working here.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## What's here
 
-## Learn More
+- `src/app/page.tsx` — landing page, Three.js vector graph as the hero
+- `src/components/VectorGraph.tsx` — the Three.js scene (react-three-fiber)
+- `src/lib/theme.tsx` — theme provider: defaults to light/dark based on the
+  sun's actual position at your location (falls back to local clock hours
+  7am–7pm if geolocation is denied), with a manual toggle that overrides
+  and persists in `localStorage`
+- `src/details.ts` — the 4 projects pulled from the resume + shared `slugify`
+- `src/app/second/…` — hub, profile, and project pages
+- `src/components/LeetCodeStats.tsx` + `src/app/api/leetcode/route.ts` —
+  live stats fetched server-side from LeetCode's GraphQL API (avoids
+  browser CORS issues), cached for an hour
+- `src/components/CertificatesSection.tsx` — links straight to your
+  Coursera/HackerRank credential pages (no PDFs to host or keep in sync)
 
-To learn more about Next.js, take a look at the following resources:
+## Things to swap in
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `public/images/me.jpeg` and everything in `public/images/projects/` are
+  solid-color placeholders — drop your real photo and project screenshots
+  in at the same filenames (or update the paths in `src/details.ts` /
+  `src/app/second/profile/page.tsx`).
+- The **AI-Powered GitHub Documentation Generator**, **House Price
+  Prediction**, and **Full-Stack Retail/Media** projects don't have GitHub
+  repo links yet — add them to the `github_repos` array in `src/details.ts`
+  if you want the "Repo" button to show up (it's hidden automatically when
+  the array is empty).
+- LeetCode stats pull from username `mirzamd` (matches your profile URL) —
+  update `USERNAME` in `src/app/api/leetcode/route.ts` if that ever changes.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Dependencies added
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`three`, `@react-three/fiber`, `@react-three/drei`, `framer-motion`,
+`react-icons` (+ `@types/three` as a dev dependency).
