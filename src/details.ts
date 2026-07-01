@@ -39,7 +39,7 @@ export const DETAILS: Project[] = [
     description:
       "A generative AI application that automates software documentation by combining repository context, pull request metadata, and code diffs to produce accurate, up-to-date README files.",
     pic: "/images/projects/github-docs.jpg",
-    live_link: "",
+    live_link: "http://16.170.143.81:3000/",
     github_repos: [],
     highlights: [
       "Integrated GitHub OAuth and repository APIs for secure access to repos, pull requests, commit history, and existing docs.",
@@ -54,8 +54,8 @@ export const DETAILS: Project[] = [
     description:
       "An end-to-end regression pipeline benchmarking multiple models on a structured housing dataset, deployed behind a REST inference API for real-time predictions.",
     pic: "/images/projects/house-price.jpg",
-    live_link: "",
-    github_repos: [],
+    live_link: "https://house-price-predictor-clt8t4yqk-mirzamds-projects.vercel.app/",
+    github_repos: ["https://github.com/MirzaMD/House_Price_Predictor", "https://github.com/MirzaMD/House_Price_Predictor_backend"],
     highlights: [
       "Benchmarked Linear Regression, Random Forest, Gradient Boosting, and a Neural Network on 13,320 records using K-fold cross-validation, reaching R² = 0.93.",
       "Engineered domain-relevant features and applied scaling/normalization to improve generalization.",
@@ -69,8 +69,8 @@ export const DETAILS: Project[] = [
     description:
       "A modular full-stack application with session-based authentication and a containerized deployment, built for a performance-optimized, scalable experience.",
     pic: "/images/projects/retail-media.jpg",
-    live_link: "",
-    github_repos: [],
+    live_link: "https://real-media.vercel.app/",
+    github_repos: ["https://github.com/MirzaMD/mediaFrontend", "https://github.com/MirzaMD/mediaBackend"],
     highlights: [
       "Built modular REST APIs with Express.js and MongoDB.",
       "Implemented session-based authentication with Passport.js and Express-session.",

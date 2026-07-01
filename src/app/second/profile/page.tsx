@@ -3,7 +3,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { motion } from "framer-motion"
-import { FaGithub, FaLinkedin } from "react-icons/fa"
+import { FaGithub, FaLinkedin, FaFileAlt } from "react-icons/fa"
 import { SiHackerrank } from "react-icons/si"
 import ThemeToggle from "@/components/ThemeToggle"
 import LeetCodeStats from "@/components/LeetCodeStats"
@@ -81,6 +81,9 @@ export default function Profile() {
             </a>
             <a href="https://www.hackerrank.com/profile/mohammedhussai28" target="_blank" className="hover:text-[var(--amber)] transition-colors">
               <SiHackerrank size={20} />
+            </a>
+            <a href="/resume/resume.pdf" target="_blank" download className="hover:text-[var(--amber)] transition-colors">
+              <FaFileAlt size={20} />
             </a>
           </div>
         </div>
