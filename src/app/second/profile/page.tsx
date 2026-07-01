@@ -82,7 +82,7 @@ export default function Profile() {
             <a href="https://www.hackerrank.com/profile/mohammedhussai28" target="_blank" className="hover:text-[var(--amber)] transition-colors">
               <SiHackerrank size={20} />
             </a>
-            <a href="/resume/resume.pdf" target="_blank" download className="hover:text-[var(--amber)] transition-colors">
+            <a href="/resume/resume.pdf" target="_blank" className="hover:text-[var(--amber)] transition-colors">
               <FaFileAlt size={20} />
             </a>
           </div>
